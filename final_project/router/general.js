@@ -27,10 +27,10 @@ const findBy = (key, value) =>
     .map(([isbn, b]) => ({ isbn, ...b }));
 
 public_users.get("/author/:author", (req, res) =>
-  res.json(findBy("author", req.params.author)),
+  sendBooks(res, findBy("author", req.params.author)),
 );
 public_users.get("/title/:title", (req, res) =>
-  res.json(findBy("title", req.params.title)),
+  sendBooks(res, findBy("title", req.params.title)),
 );
 
 public_users.get("/review/:isbn", (req, res) => {
@@ -69,4 +69,7 @@ public_users.get("/async/isbn/:value", handle(getByISBN));
 public_users.get("/async/author/:value", handle(getByAuthor));
 public_users.get("/async/title/:value", handle(getByTitle));
 
+function sendBooks(res, list) { return list.length ? res.json(list) : res.status(404).json({ message: 'Book not found' }); }
+
 module.exports.general = public_users;
+
